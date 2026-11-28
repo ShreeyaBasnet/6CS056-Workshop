@@ -1,0 +1,102 @@
+@base = http://127.0.0.1:8000/api
+
+### ===== STUDENTS =====
+
+### S1 - List students (expect 200)
+GET {{base}}/students
+Accept: application/json
+
+### S2 - Create student (expect 201)
+POST {{base}}/students
+Accept: application/json
+Content-Type: application/json
+
+{"name":"Postman Student","email":"rest1@example.com","phone":"9800000000","address":"Kathmandu","date_of_birth":"2000-05-15"}
+
+### S3 - Duplicate email (expect 422)
+POST {{base}}/students
+Accept: application/json
+Content-Type: application/json
+
+{"name":"Postman Student","email":"rest1@example.com","phone":"9800000000"}
+
+### S4 - Empty body (expect 422)
+POST {{base}}/students
+Accept: application/json
+Content-Type: application/json
+
+{}
+
+### S5 - Get one student (expect 200)
+GET {{base}}/students/3
+Accept: application/json
+
+### S6 - Missing student (expect 404)
+GET {{base}}/students/9999
+Accept: application/json
+
+### S7 - Update student (expect 200)
+PUT {{base}}/students/3
+Accept: application/json
+Content-Type: application/json
+
+{"name":"Updated Name","email":"test@example.com","phone":"9800000000"}
+
+### S8a - Create a temporary student, to be deleted
+# @name tempStudent
+POST {{base}}/students
+Accept: application/json
+Content-Type: application/json
+
+{"name":"Temp","email":"temp-student@example.com","phone":"9811111111"}
+
+### S8b - Delete the temporary student (expect 204)
+DELETE {{base}}/students/{{tempStudent.response.body.data.id}}
+Accept: application/json
+
+### ===== COURSES =====
+
+### C1 - List courses (expect 200)
+GET {{base}}/courses
+Accept: application/json
+
+### C2 - Create course (expect 201)
+POST {{base}}/courses
+Accept: application/json
+Content-Type: application/json
+
+{"name":"Laravel Fundamentals","description":"Intro course","duration":8,"fee":250.50,"difficulty":"Medium","is_active":true}
+
+### C3 - Invalid course (expect 422)
+POST {{base}}/courses
+Accept: application/json
+Content-Type: application/json
+
+{"name":"Bad","duration":0,"fee":-5,"difficulty":"Expert"}
+
+### C4 - Get one course (expect 200)
+GET {{base}}/courses/2
+Accept: application/json
+
+### C5 - Missing course (expect 404)
+GET {{base}}/courses/9999
+Accept: application/json
+
+### C6 - Update course (expect 200)
+PUT {{base}}/courses/2
+Accept: application/json
+Content-Type: application/json
+
+{"name":"Laravel Fundamentals","duration":8,"fee":300,"difficulty":"Medium"}
+
+### C7a - Create a temporary course, to be deleted
+# @name tempCourse
+POST {{base}}/courses
+Accept: application/json
+Content-Type: application/json
+
+{"name":"Temp Course","duration":1,"fee":0,"difficulty":"Easy"}
+
+### C7b - Delete the temporary course (expect 204)
+DELETE {{base}}/courses/{{tempCourse.response.body.data.id}}
+Accept: application/json

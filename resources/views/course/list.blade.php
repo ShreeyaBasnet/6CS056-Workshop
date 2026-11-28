@@ -1,20 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Courses</title>
-</head>
-<body>
-    @if (session('success'))
-        <p style="color: green;">{{ session('success') }}</p>
-    @endif
-
+<x-layouts.app title="Courses">
     <h1>Courses</h1>
-    <a href="/courses/create">Create Course</a>
+    <a href="{{ route('courses.create') }}" class="btn">Create Course</a>
 
-    <table border="1" cellpadding="6">
+    <table>
         <thead>
-            <tr><th>ID</th><th>Name</th><th>Duration</th><th>Fee</th><th>Difficulty</th><th>Active</th><th>Actions</th></tr>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Duration</th>
+                <th>Fee</th>
+                <th>Difficulty</th>
+                <th>Active</th>
+                <th>Actions</th>
+            </tr>
         </thead>
         <tbody>
             @forelse ($courses as $course)
@@ -26,20 +24,16 @@
                     <td>{{ $course->difficulty }}</td>
                     <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
                     <td>
-                        <a href="/courses/{{ $course->id }}">View</a>
-                        <a href="/courses/{{ $course->id }}/edit">Edit</a>
-                        <form action="/courses/{{ $course->id }}" method="POST" style="display:inline"
-                              onsubmit="return confirm('Are you sure you want to delete this record?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit">Delete</button>
-                        </form>
+                        <a href="{{ route('courses.show', $course) }}">View</a>
+                        <a href="{{ route('courses.edit', $course) }}">Edit</a>
+                        <x-delete-form :action="route('courses.destroy', $course)" />
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="7">No courses found.</td></tr>
+                <tr>
+                    <td colspan="7">No courses found.</td>
+                </tr>
             @endforelse
         </tbody>
     </table>
-</body>
-</html>
+</x-layouts.app>

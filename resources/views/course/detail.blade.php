@@ -1,14 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Course Details</title>
-</head>
-<body>
-    @if (session('success'))
-        <p style="color: green;">{{ session('success') }}</p>
-    @endif
-
+<x-layouts.app title="Course Details">
     <h1>Course Details</h1>
 
     <p><strong>ID:</strong> {{ $course->id }}</p>
@@ -19,7 +9,6 @@
     <p><strong>Difficulty:</strong> {{ $course->difficulty }}</p>
     <p><strong>Active:</strong> {{ $course->is_active ? 'Yes' : 'No' }}</p>
 
-    <a href="/courses/{{ $course->id }}/edit">Edit Course</a>
-    <a href="/courses">Back to Courses</a>
-</body>
-</html>
+    <a href="{{ route('courses.edit', $course) }}" class="btn">Edit Course</a>
+    <a href="{{ route('courses.index') }}">Back to Courses</a>
+</x-layouts.app>
